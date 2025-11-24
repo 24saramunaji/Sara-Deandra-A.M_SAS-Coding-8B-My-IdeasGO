@@ -1,0 +1,445 @@
+/* Palet Warna */
+:root {
+    --primary-color: #FF6B6B; /* Merah Muda Cerah - Cerita */
+    --secondary-color: #4ECDC4; /* Tosca/Cyan - Segar */
+    --accent-color: #FFC94A; /* Kuning Cerah - Ide */
+    --dark-text: #2c3e50; /* Teks Gelap */
+    --light-bg: #f5f6fa; /* Latar Belakang Cerah */
+    --white: #ffffff;
+    --shadow: 0 .5rem 1.5rem rgba(0,0,0,.1);
+}
+
+* {
+    font-family: 'Poppins', sans-serif; /* Font Utama */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    outline: none;
+    border: none;
+    transition: all .2s linear;
+}
+
+html {
+    font-size: 62.5%; /* 1rem = 10px */
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--light-bg);
+    padding-top: 6.5rem; /* Untuk Fixed Header */
+}
+
+section {
+    padding: 2rem 9%;
+}
+
+.heading {
+    text-align: center;
+    color: var(--dark-text);
+    font-size: 3.5rem;
+    padding-bottom: 2rem;
+    text-transform: uppercase;
+}
+
+.heading span {
+    color: var(--primary-color);
+    font-family: 'Comic Neue', cursive; /* Font Fun untuk Penekanan */
+}
+
+/* --- Header & Navigasi --- */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    padding: 1.5rem 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow);
+    z-index: 1000;
+}
+
+.header .logo {
+    color: var(--dark-text);
+    font-size: 2.5rem;
+    font-weight: 700;
+    font-family: 'Comic Neue', cursive;
+    letter-spacing: 0.1rem;
+}
+
+.header .navbar a {
+    font-size: 1.7rem;
+    margin: 0 1rem;
+    color: var(--dark-text);
+    padding: 0.5rem 0.5rem;
+    border-radius: 0.5rem;
+}
+
+.header .navbar a:hover {
+    color: var(--white);
+    background: var(--secondary-color);
+}
+
+.header .icons i,
+.header .icons div {
+    font-size: 2.5rem;
+    margin-left: 1.5rem;
+    cursor: pointer;
+    color: var(--dark-text);
+}
+
+.header .icons i:hover,
+.header .icons div:hover {
+    color: var(--primary-color);
+}
+
+#menu-btn {
+    display: none; /* Sembunyikan di Desktop */
+}
+
+/* --- Tombol CTA Global (Buy Now Mobile) --- */
+.buy-now-btn-mobile {
+    display: none; /* Sembunyikan secara default */
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #25d366; /* Hijau WhatsApp */
+    color: var(--white);
+    padding: 1.5rem 3rem;
+    border-radius: 5rem;
+    font-size: 2rem;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    z-index: 999;
+    text-align: center;
+    animation: pulse 1.5s infinite; /* Animasi detak */
+}
+
+.buy-now-btn-mobile i {
+    margin-right: 1rem;
+}
+
+@keyframes pulse {
+    0% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.05); }
+    100% { transform: translateX(-50%) scale(1); }
+}
+
+/* --- Bagian Beranda (Home) --- */
+
+.home {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    min-height: calc(100vh - 6.5rem); /* Sesuaikan tinggi dengan header */
+    background: linear-gradient(135deg, var(--light-bg) 0%, var(--white) 100%);
+}
+
+.home .content {
+    flex: 1 1 40rem;
+}
+
+.home .image {
+    flex: 1 1 40rem;
+    text-align: center;
+}
+
+.home .image img {
+    width: 100%;
+    max-width: 50rem;
+    /* Animasi masuk dari bawah */
+    animation: float 4s linear infinite; 
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0rem); }
+    50% { transform: translateY(-3rem); }
+}
+
+.home .content h3 {
+    color: var(--dark-text);
+    font-size: 5rem;
+}
+
+.home .content p {
+    color: var(--dark-text);
+    font-size: 1.7rem;
+    padding: 1rem 0;
+    line-height: 1.5;
+}
+
+.btn-cta {
+    display: inline-block;
+    padding: 1rem 3rem;
+    background: var(--primary-color);
+    color: var(--white);
+    border-radius: .5rem;
+    font-size: 1.7rem;
+    margin-top: 1rem;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+}
+
+.btn-cta:hover {
+    background: var(--secondary-color);
+    letter-spacing: .1rem;
+}
+
+/* Animasi Warna Teks */
+.color-cycle {
+    font-weight: 700;
+    /* Warna ini akan diubah oleh Javascript */
+    color: var(--primary-color); 
+}
+
+/* --- Produk Unggulan --- */
+
+.products .box-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+    gap: 3rem;
+}
+
+.products .box-container .box {
+    background: var(--white);
+    border-radius: .5rem;
+    box-shadow: var(--shadow);
+    padding: 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    /* Animasi Hover Produk */
+    transform: scale(0.95); 
+    opacity: 0;
+    animation: fadeInScale 0.6s ease-out forwards;
+}
+
+/* Animasi Produk: muncul secara bertahap */
+.products .box-container .box:nth-child(2) { animation-delay: 0.1s; }
+.products .box-container .box:nth-child(3) { animation-delay: 0.2s; }
+
+@keyframes fadeInScale {
+    to { transform: scale(1); opacity: 1; }
+}
+
+.products .box-container .box:hover {
+    box-shadow: 0 1rem 2rem rgba(0,0,0,.2);
+    transform: translateY(-.5rem);
+}
+
+.products .box-container .box .icons-product {
+    position: absolute;
+    top: 1rem;
+    right: -6rem; /* Sembunyikan */
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.products .box-container .box:hover .icons-product {
+    right: 1.5rem; /* Munculkan saat hover */
+}
+
+.products .box-container .box .icons-product a {
+    height: 4rem;
+    width: 4rem;
+    line-height: 4rem;
+    font-size: 2rem;
+    color: var(--dark-text);
+    background: var(--accent-color);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.products .box-container .box .icons-product a:hover {
+    background: var(--primary-color);
+    color: var(--white);
+    transform: rotate(360deg);
+}
+
+.products .box-container .box .image-product {
+    padding: 1rem 0;
+}
+
+.products .box-container .box .image-product img {
+    height: 25rem;
+    object-fit: contain;
+    border-radius: .5rem;
+}
+
+.products .box-container .box .content-product h3 {
+    color: var(--dark-text);
+    font-size: 2.2rem;
+    padding-top: 1rem;
+    font-family: 'Comic Neue', cursive;
+}
+
+.products .box-container .box .content-product .price {
+    font-size: 2rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    padding: 1rem 0;
+}
+
+.products .box-container .box .content-product .price span {
+    font-size: 1.5rem;
+    color: var(--dark-text);
+    text-decoration: line-through;
+    font-weight: 400;
+}
+
+.btn-cta-small {
+    display: inline-block;
+    padding: .8rem 2rem;
+    background: var(--secondary-color);
+    color: var(--white);
+    border-radius: .5rem;
+    font-size: 1.5rem;
+    margin-top: 1rem;
+    font-weight: 600;
+}
+
+.btn-cta-small:hover {
+    background: var(--primary-color);
+}
+
+/* --- CTA Banner Akhir --- */
+.cta-banner {
+    background: var(--primary-color);
+    color: var(--white);
+    text-align: center;
+    padding: 5rem 9%;
+    margin: 4rem 0;
+    border-radius: 1rem;
+}
+
+.cta-banner .heading-cta {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.cta-banner p {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+}
+
+.btn-cta-lg {
+    display: inline-block;
+    padding: 1.5rem 4rem;
+    background: #25d366; /* Hijau WhatsApp */
+    color: var(--white);
+    border-radius: 5rem;
+    font-size: 2rem;
+    font-weight: 700;
+    box-shadow: 0 1rem 2rem rgba(0,0,0,.3);
+    transition: background 0.3s ease;
+}
+
+.btn-cta-lg:hover {
+    background: #128c7e; /* Hijau WhatsApp Lebih Gelap */
+}
+
+/* --- Footer --- */
+.footer {
+    text-align: center;
+    padding: 2rem;
+    background: var(--dark-text);
+    color: var(--white);
+    font-size: 1.5rem;
+}
+
+.footer .logo-footer {
+    color: var(--accent-color);
+    font-weight: 700;
+    font-family: 'Comic Neue', cursive;
+}
+
+
+/* ==================================== */
+/* Media Queries (Responsif)   */
+/* ==================================== */
+
+/* Tampilan Tablet */
+@media (max-width: 991px) {
+    html {
+        font-size: 55%;
+    }
+
+    .header {
+        padding: 1.5rem 2rem;
+    }
+
+    section {
+        padding: 2rem;
+    }
+
+    .home .content h3 {
+        font-size: 4rem;
+    }
+}
+
+/* Tampilan Mobile */
+@media (max-width: 768px) {
+    #menu-btn {
+        display: inline-block; /* Tampilkan Menu Burger */
+    }
+
+    .header .navbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        border-top: .1rem solid rgba(0,0,0,.1);
+        clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); /* Animasi default: tertutup */
+    }
+
+    .header .navbar.active {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); /* Animasi: terbuka */
+    }
+
+    .header .navbar a {
+        display: block;
+        margin: 1.5rem;
+        padding: 1.5rem;
+        border-radius: .5rem;
+        border-left: .5rem solid var(--primary-color);
+        background: var(--light-bg);
+        font-size: 2rem;
+    }
+
+    .home {
+        text-align: center;
+    }
+
+    .home .content {
+        order: 2; /* Pindah konten di bawah gambar */
+    }
+    
+    .buy-now-btn-mobile {
+        display: block; /* Tampilkan di Mobile */
+    }
+}
+
+/* Mobile Kecil */
+@media (max-width: 450px) {
+    html {
+        font-size: 50%;
+    }
+
+    .home .image img {
+        height: auto;
+        width: 100%;
+    }
+    .cta-banner {
+        margin: 2rem 0;
+    }
+}
